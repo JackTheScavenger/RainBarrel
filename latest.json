@@ -1,6 +1,6 @@
 {
-  "version": "1.2.7",
-  "url": "https://github.com/JackTheScavenger/RainBarrel/releases/download/v1.2.7/RainBarrel.exe",
-  "sha256": "0c4a37259b2c43bf21f81a622bc862307d9de7ed8f2ba116381e5fb6b7357304",
-  "notes": "Added a small manual Check for Updates button under the version label in the top bar and made update checks use the freshest GitHub manifest path."
+  "version": "1.2.8",
+  "url": "https://github.com/JackTheScavenger/RainBarrel/releases/download/v1.2.8/RainBarrel.exe",
+  "sha256": "e55ad5db3d3802b342cffde9a4adcd7dc24a6521a9bd888db6f77c3c48695913",
+  "notes": "Right-click the barrel to open Bandit in your default browser for manual use. The Stats page now shows the hourly rain average chart above the rain result log."
 }

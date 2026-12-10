@@ -56,7 +56,18 @@ restart_with_project_venv_if_needed()
 import main as legacy
 from PySide6.QtCharts import QBarCategoryAxis, QBarSeries, QBarSet, QChart, QChartView, QValueAxis
 from PySide6.QtCore import QObject, QMargins, QPoint, QSize, Qt, QTime, QTimer, QUrl, Signal
-from PySide6.QtGui import QBrush, QColor, QFont, QIcon, QMovie, QPainter, QPalette, QPixmap
+from PySide6.QtGui import (
+    QAction,
+    QBrush,
+    QColor,
+    QDesktopServices,
+    QFont,
+    QIcon,
+    QMovie,
+    QPainter,
+    QPalette,
+    QPixmap,
+)
 from PySide6.QtWidgets import (
     QApplication,
     QAbstractItemView,
@@ -89,7 +100,7 @@ from shiboken6 import isValid
 
 
 APP_NAME = "RainBarrel"
-APP_VERSION = "1.2.7"
+APP_VERSION = "1.2.8"
 BANDIT_CAMP_URL = "https://bandit.camp/"
 RAIN_REWARD_HISTORY_LIMIT = 100
 DEFAULT_CONFIDENCE_PERCENT = 70
@@ -989,7 +1000,6 @@ class StatsPage(QWidget):
             self.stat_cards_by_title[section_title] = card
             layout.addWidget(card)
 
-        layout.addWidget(self.build_rain_result_log())
         chart_card = QFrame()
         chart_card.setObjectName("StatCard")
         chart_layout = QVBoxLayout(chart_card)
@@ -1000,6 +1010,7 @@ class StatsPage(QWidget):
         chart_layout.addWidget(chart_title)
         chart_layout.addWidget(self.build_hourly_chart())
         layout.addWidget(chart_card)
+        layout.addWidget(self.build_rain_result_log())
         layout.addStretch(1)
 
         scroll.setWidget(body)
@@ -2897,6 +2908,11 @@ class MainWindow(QMainWindow):
         layout.setSpacing(8)
 
         self.logo_button = BarrelLogoButton(lambda: self.show_page("Browser"))
+        self.logo_button.setToolTip("Open built-in browser. Right-click for the default browser option.")
+        self.logo_button.setContextMenuPolicy(Qt.ActionsContextMenu)
+        open_external = QAction("Open Bandit in Default Browser", self.logo_button)
+        open_external.triggered.connect(self.open_bandit_in_default_browser)
+        self.logo_button.addAction(open_external)
         layout.addWidget(self.logo_button)
 
         for page in ("Rain", "Stats", "Logs"):
@@ -2954,6 +2970,10 @@ class MainWindow(QMainWindow):
         layout.addWidget(version_block)
 
         return topbar
+
+    def open_bandit_in_default_browser(self):
+        if not QDesktopServices.openUrl(QUrl(BANDIT_CAMP_URL)):
+            QMessageBox.warning(self, "Could Not Open Browser", "Open https://bandit.camp/ in your browser.")
 
     def build_mini_bar(self):
         mini_bar = QFrame()
